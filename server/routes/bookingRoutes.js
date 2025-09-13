@@ -1,18 +1,14 @@
 import express from "express";
-import {
-    createBooking,
-    deleteBookingByAdmin,
-    deleteBookingByUser,
-    getBookingsByDate,
-} from "../controllers/bookingController.js";
+import { ChangeBookingStatus, checkAvailabilityofCycle, createBooking, getOwnerBookings, getUserBookings } from "../controllers/bookingController.js";
+import { protect } from "../middleware/auth.js";
 
-import authMiddleware from "../middleware/auth.js"; // You need to implement this
-const router = express.Router();
 
-// Routes
-router.post("/",createBooking);
-router.delete("/admin/:id",deleteBookingByAdmin);
-router.delete("/user/:id",deleteBookingByUser);
-router.get("/", getBookingsByDate);
+const bookingRouter = express.Router();
 
-export default router;
+bookingRouter.post('/check-availability', checkAvailabilityofCycle)
+bookingRouter.post('/create', protect, createBooking)
+bookingRouter.get('/user', protect, getUserBookings)
+bookingRouter.get('/owner', protect, getOwnerBookings)
+bookingRouter.post('/change-status', protect, ChangeBookingStatus)
+
+export default bookingRouter;

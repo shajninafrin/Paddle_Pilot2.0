@@ -1,8 +1,13 @@
 import React, { useState } from 'react'
 import { useLocation, Link, useNavigate } from 'react-router-dom'
 import { assets, menuLinks } from '../assets/assets'
+import { useAppContext } from '../context/AppContext'
 
-const Navbar = ({setShowLogin}) => {
+const Navbar = () => {
+
+  const {setShowLogin, user, logout, isOwner, axios, setIsOwner} =
+  useAppContext()
+
   const location = useLocation()
   const [open, setOpen] = useState(false)
   const navigate = useNavigate()
@@ -13,7 +18,7 @@ const Navbar = ({setShowLogin}) => {
         xl:px-32 py-4 text-gray-600 border-b border-borderColor relative transition-all ${
         location.pathname === '/' && 'bg-light'}`} >
       <Link to='/'>
-        <img src={assets.cycle1} alt='cycle1' className='h-8' />
+        <img src={assets.cycle2} alt='cycle1' className='h-8' />
       </Link>
 
       <div
@@ -33,8 +38,10 @@ const Navbar = ({setShowLogin}) => {
 
         <div className='flex max-sm:flex-col items-start sm:items-center gap-4'>
             <button onDoubleClick={()=>navigate('/owner')} className="cursor-pointer">Dashboard</button>
-            <button onDoubleClick={()=> setShowLogin(true)} className="cursor-pointer px-8 py-2 bg-[--color-primary-dull] 
-             hover:bg-primary-dull transition-all text-color-primary rounded-lg">Login</button>
+
+
+            <button onDoubleClick={()=> { user ? logout() : setShowLogin(true)}} className="cursor-pointer px-8 py-2 bg-[--color-primary-dull] 
+             hover:bg-primary-dull transition-all text-color-primary rounded-lg">{user ? 'Logout' : 'Login' }</button>
         </div>
 
         <div className="bg-[--color-primary-dull] rounded-md p-1" style={{ backgroundColor: 'var(--color-primary-dull)' }}>

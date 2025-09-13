@@ -1,4 +1,4 @@
-import Imagekit from "imaggekit";
+import Imagekit from "imagekit";
 
 var imagekit = new Imagekit({
     publicKey : "process.emv.IMAGEKIT_PUBLIC_KEY",

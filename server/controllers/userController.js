@@ -1,8 +1,9 @@
 //register a user add it later, dont forget Esha
 
-import User from "../models/user.js"
+import User from "../models/User.js"
 import bcrypt from 'bcrypt'
 import jwt from 'jsonwebtoken'
+import Cycle from "../models/Cycle.js";
 
 
 const generateToken =(userID) =>{
@@ -60,3 +61,31 @@ export const loginUser =async (req, res)=>{
     }
     
 }
+
+//get user data  using jwt
+
+export const getUserData=async (req,res) =>{
+    try{
+        const{user} = req;
+        res.json({success: true, user})
+
+    } catch(error){
+        
+        console.log(error.message);
+        res.json({success: false, message: error.message})
+    }
+}
+//get all cycles for frontend
+
+export const getCycles=async (req,res) =>{
+    try{
+        const cycles = await Cycle.find({isAvailable : true})
+        res.json({success: true, cycles})
+    } catch(error){
+        
+        console.log(error.message);
+        res.json({success: false, message: error.message})
+    }
+}
+//get a
+

@@ -1,25 +1,19 @@
 import mongoose from "mongoose";
+const{ObjectId} = mongoose.Schema.Types
 
 const bookingSchema = new mongoose.Schema({
-  starting_location: {
-    type: String,
-    required: true,
-    default: "Jatrabari"
-  },
-  date: {
-    type: Date,
-    required: true
-  },
-  booked_by: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: "User", // refers to the User model
-    required: true
-  },
-  ispaid: {
-    type: Boolean,
-    default: false
-  }
-}, { timestamps: true });
+  cycle: {type: ObjectId, ref: "Cycle", required: true},
+  user: {type: ObjectId, ref: "User", required: true},
+  owner: {type: ObjectId, ref: "User", required: true},
+  pickupDate: {type: Date, required: true},
+  returnDate: {type: Date, required: true},
+  status: {type: String, enum: ["pending", "confirmed", "cancelled"], default: "pending"},
+  price: {type: Number, required: true}
+  
+  
+  
+     
+  }, {timestamps: true})
 
 const Booking = mongoose.model("Booking", bookingSchema);
 
